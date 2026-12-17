@@ -1,35 +1,40 @@
-apply plugin: 'maven'
-    
-group = 'com.github.gbrt46'
+plugins {
+    id "com.android.library"
+}
+
+group = "com.github.gbrt46"
 
 android {
-    compileSdkVersion 26
-    buildToolsVersion "26.0.1"
+    namespace "com.example.enterprisepallete"
+    compileSdk 34
 
     defaultConfig {
-        minSdkVersion 19
-        targetSdkVersion 26
+        minSdk 19
+        targetSdk 26
         versionCode 1
         versionName "1.0"
 
         testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
-
     }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
     buildTypes {
         release {
             minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
         }
     }
 }
 
 dependencies {
-    provided fileTree(include: ['com.symbol.emdk.jar'], dir: 'C:\\Users\\GBRT46\\Desktop\\addon-symbol_emdk-symbol-23\\libs')
-    compile fileTree(exclude: ['com.symbol.emdk.jar'], dir: 'libs')
-    compile fileTree(dir: 'libs', include: ['*.jar'])
-    androidTestCompile('com.android.support.test.espresso:espresso-core:2.2.2', {
-        exclude group: 'com.android.support', module: 'support-annotations'
-    })
-    compile 'com.android.support:appcompat-v7:26.+'
-    testCompile 'junit:junit:4.12' 
+    compileOnly "com.symbol:emdk:9.1.1"
+    implementation "com.android.support:appcompat-v7:26.1.0"
+    androidTestImplementation("com.android.support.test.espresso:espresso-core:2.2.2") {
+        exclude group: "com.android.support", module: "support-annotations"
+    }
+    testImplementation "junit:junit:4.12"
 }
